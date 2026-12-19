@@ -17,7 +17,7 @@ pipeline {
     environment {
         IMAGE_NAME = 'parkease'
         NODE_BIN   = 'C:\\Program Files\\nodejs\\node.exe'
-        DOCKER_BIN = 'C:\Users\msdee\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe'
+        DOCKER_BIN = 'C:\\Users\\msdee\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
     }
 
     stages {
