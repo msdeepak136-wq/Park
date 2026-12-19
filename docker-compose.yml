@@ -21,7 +21,7 @@ services:
     container_name: parkease-api
     restart: unless-stopped
     ports:
-      - "5000:5000"
+      - "5001:5000"
     environment:
       PORT: 5000
       MONGO_URI: mongodb://mongo:27017/parkease
