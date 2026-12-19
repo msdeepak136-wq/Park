@@ -8,13 +8,11 @@ pipeline {
     }
 
     triggers {
-        // Build automatically when GitHub sends a push webhook
         githubPush()
-        // Fallback for laptops that GitHub cannot reach: check GitHub every 5 minutes
         pollSCM('H/5 * * * *')
     }
 
-        environment {
+    environment {
         IMAGE_NAME = 'parkease'
         NODE_BIN   = 'C:\\Program Files\\nodejs'
         DOCKER_BIN = 'C:\\Users\\msdee\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin'
@@ -30,29 +28,38 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'node --version'
-                bat 'npm --version'
-                bat 'npm install'
+                withEnv(["PATH+NODE=${env.NODE_BIN}"]) {
+                    bat 'node --version'
+                    bat 'npm --version'
+                    bat 'npm install'
+                }
             }
         }
 
         stage('Syntax Check') {
             steps {
-                bat 'node --check server.js'
+                withEnv(["PATH+NODE=${env.NODE_BIN}"]) {
+                    bat 'node --check server.js'
+                }
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t %IMAGE_NAME%:%BUILD_NUMBER% -t %IMAGE_NAME%:latest .'
+                withEnv(["PATH+DOCKER=${env.DOCKER_BIN}"]) {
+                    bat 'docker --version'
+                    bat 'docker build -t %IMAGE_NAME%:%BUILD_NUMBER% -t %IMAGE_NAME%:latest .'
+                }
             }
         }
 
         stage('Deploy with Docker Compose') {
             steps {
-                bat 'docker compose down'
-                bat 'docker compose up --build -d'
-                bat 'docker compose ps'
+                withEnv(["PATH+DOCKER=${env.DOCKER_BIN}"]) {
+                    bat 'docker compose down'
+                    bat 'docker compose up --build -d'
+                    bat 'docker compose ps'
+                }
             }
         }
     }
