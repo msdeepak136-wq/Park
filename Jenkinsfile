@@ -57,6 +57,7 @@ pipeline {
         stage('Deploy with Docker Compose') {
             steps {
                 withEnv(["PATH+DOCKER=${env.DOCKER_BIN}"]) {
+                    bat 'docker compose version'
                     bat 'docker compose down'
                     bat 'docker compose up --build -d'
                     bat 'docker compose ps'
