@@ -15,7 +15,7 @@ pipeline {
     }
 
     environment {
-        IMAGE_NAME = 'parkease',
+        IMAGE_NAME = 'parkease'
         PATH = "C:\\Users\\msdee\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"
     }
 
