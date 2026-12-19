@@ -16,6 +16,7 @@ pipeline {
         IMAGE_NAME = 'parkease'
         NODE_BIN   = 'C:\\Program Files\\nodejs'
         DOCKER_BIN = 'C:\\Users\\msdee\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin'
+        DOCKER_CONFIG = 'C:\\jenkins-docker-config'
     }
 
     stages {
